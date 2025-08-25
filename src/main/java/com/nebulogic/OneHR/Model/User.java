@@ -43,11 +43,13 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Designation designation;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name="reporting_manager_id", referencedColumnName = "id", nullable = true)
     private User reportingManager;
 
-    @OneToOne
+    
+
+    @ManyToOne
     @JoinColumn(name = "team_id", referencedColumnName = "id", nullable = true)
     private Team team;
 
@@ -75,6 +77,13 @@ public class User {
         Project_Manager,
         @JsonProperty("Human Resources")
         Human_Resources,
+        @JsonProperty("Designer")
+        Designer,
+        @JsonProperty("DevOps")
+        DevOps,
+        @JsonProperty("QA")
+        QA,
+        @JsonProperty("RFP")
         RFP,
         CEO,
         CTO,
@@ -84,6 +93,14 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     //- **`cascade = CascadeType.ALL`**: Propagates all operations (persist, merge, remove, etc.) from `User` to associated instances. `LeaveBalance`
     private List<LeaveBalance> leaveBalances = new ArrayList<>();
+    // Add this in User.java after the leaveBalances field
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Token> tokens = new ArrayList<>();
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Attendance> attendances = new ArrayList<>();
+    @OneToMany(mappedBy = "reportingManager", cascade = CascadeType.ALL)
+    private List<User> subordinates = new ArrayList<>();
+
 
 }
 
