@@ -32,5 +32,8 @@ public class LeaveBalance {
     @Column(nullable = false)
     private Integer availableDays;
 
+    @Column(nullable = false)
+    private Integer totalDays;
+
     private LocalDateTime updatedAt;
 }
