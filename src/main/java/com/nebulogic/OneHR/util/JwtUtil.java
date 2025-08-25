@@ -80,4 +80,12 @@ public class JwtUtil {
         final String tokenEmail = extractEmail(token);
         return (email.equals(tokenEmail) && !isTokenExpired(token));
     }
+    // Add this method for token validation without email
+public Boolean validateToken(String token) {
+    try {
+        return !isTokenExpired(token);
+    } catch (Exception e) {
+        return false;
+    }
+}
 }

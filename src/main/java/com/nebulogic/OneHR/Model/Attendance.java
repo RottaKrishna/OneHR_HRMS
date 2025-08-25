@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "attendances")
@@ -21,13 +22,14 @@ public class Attendance {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "user_id", referencedColumnName = "employeeId", nullable = false)
     private User user;
 
     //Only date
     private LocalDate attendanceDate;
     //Date and Time with no timezone
-    private LocalDateTime checkInTime;
-    private LocalDateTime checkOutTime;
+    private LocalTime checkInTime;
+    private LocalTime checkOutTime;
+    private Double totalHoursWorked;
 
 }
