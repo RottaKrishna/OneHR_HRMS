@@ -20,7 +20,7 @@ public class Leave {
     @GeneratedValue(strategy = GenerationType.IDENTITY) //Or it can be UUID
     private Integer id;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "user_id", referencedColumnName = "id", nullable = true)
     private User userId;
 
@@ -30,6 +30,9 @@ public class Leave {
     private LeaveType leaveType;
 
     private String reason;
+
+    //Added by Vamsi
+    private Integer numberOfDays;
 
     private LeaveStatus leaveStatus;
 
@@ -42,7 +45,8 @@ public class Leave {
 
     private LocalDateTime reviewedAt;
 
-    @OneToOne
+    //One Manager can apply many leaves
+    @ManyToOne
     @JoinColumn(name = "reviewed_by", referencedColumnName = "id", nullable = true)
     private User reviewedBy;
 

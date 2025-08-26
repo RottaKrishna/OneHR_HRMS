@@ -1,6 +1,7 @@
 package com.nebulogic.OneHR.Model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -48,14 +49,18 @@ public class User {
     private User reportingManager;
 
     
-
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "team_id", referencedColumnName = "id", nullable = true)
     private Team team;
 
-    private Boolean isActive;
+    public Boolean isActive;
 
     private Boolean isTeamLead;
+
+    public boolean isActive() {
+        return isActive;
+    }
 
     //ENUMS Needed for this class
     //----------
@@ -89,6 +94,7 @@ public class User {
         CTO,
     }
 
+    @JsonIgnore
     //Leave Balance Related Operations
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     //- **`cascade = CascadeType.ALL`**: Propagates all operations (persist, merge, remove, etc.) from `User` to associated instances. `LeaveBalance`
